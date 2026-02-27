@@ -1,0 +1,131 @@
+:root{
+    --color-text: #3c3849;
+    --color-muted:#adabb4;
+    --color-primary:#8a6bf1;
+}
+body{
+    background: #ebe8ff;
+    color: var(--color-text);
+}
+.card{
+    background: #ffffff;
+    border-radius: 30px;
+    width: 65%;
+    max-width: 800px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.image{
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    width: 100%;
+    height: 280px;
+}
+.image > img{
+    position: absolute;
+    width: 100%;
+    height: 180%;
+}
+.content{
+    flex:  1 1 50%;
+    padding: 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+h2{
+    font-weight: 400;
+    font-size: 18px;
+    margin: 0 0 40px;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+input, button{
+    font-size: 16px;
+    font-family: inherit;
+    padding: 0 16px;
+    width: 100%;
+    height: 60px;
+    border: 0;
+    border-radius: 8px;
+}
+label, input{
+    transition: 0.3s;
+}
+form{
+    display: grid;
+    gap: 12px;
+    width: 100%;
+}
+label{
+    color: var(--color-muted);
+}
+.textbox{
+    position: relative;
+}
+.textbox label{
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    translate: 0 -50%;
+    transform-origin: 0 50%;
+    pointer-events: none;
+    color: var(--color-muted);
+}
+.textbox input{
+    padding-top: 10px;
+    background: #f6f6fb;
+    outline: none;
+    color: inherit;
+    box-shadow: 0 0 0 2px transparent;
+}
+.textbox input:focus{
+    box-shadow: 0 0 0 2px var(--color-primary);
+}
+.textbox input:is(
+    :focus, :not(:invalid)
+)
+~ label{
+    scale: 0.725;
+    translate: 0 -112%;
+}
+button{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-primary);
+    color: #f9f9f9;
+}
+.content > p{
+    margin-top: 30px;
+    color: var(--color-muted);
+}
+.content > p > a{
+    color: var(--color-primary);
+}
+@media (width >= 780px) {
+    .card{
+        width: 85%;
+        padding-right: 0;
+        flex-direction: row;
+        align-items: center;
+        margin: 100px;
+    }
+    .image{
+        width: 45%;
+        height: auto;
+        align-self: stretch;
+    }
+    .image > img{
+        height: 100%;
+    }
+    .content{
+        align-items: flex-start;
+        padding: 0 32px 20px;
+    }
+    
+}
